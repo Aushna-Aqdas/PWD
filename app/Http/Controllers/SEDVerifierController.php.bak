@@ -1,0 +1,281 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class SEDVerifierController extends Controller
+{
+    public function index()
+    {
+        ini_set('max_execution_time', 900);
+        return view('sedverifier.sedverifier');
+    }
+
+    public function issues()
+    {
+        ini_set('max_execution_time', 900);
+
+        $responses = DB::table('pwdpinfos')
+            ->leftJoin('hc_accounts as a', 'a.pwdpinfos_id', '=', 'pwdpinfos.id')
+            ->join('himmatcards as h', function($join) {
+                $join->on('h.pwdpinfos_id', '=', 'a.pwdpinfos_id')
+                     ->where('h.sed', '=', 2);
+            })
+            ->leftJoin('bdistricts as d', 'd.id', '=', 'a.district')
+            ->leftJoin('btehsils as t', 't.id', '=', 'a.tehsil')
+            ->where(function($q) {
+                $q->whereRaw('LENGTH(a.cnic) <> 13')
+                  ->orWhereRaw('LENGTH(a.phone) <> 11')
+                  ->orWhereNull('a.name')
+                  ->orWhere('a.name', 'LIKE', 'null')
+                  ->orWhere('a.name', 'LIKE', 'nill')
+                  ->orWhereNull('a.cnic_issuedate')
+                  ->orWhere('a.cnic_issuedate', '=', '');
+            })
+            ->whereNotExists(function($q) {
+                $q->select(DB::raw(1))
+                  ->from('hcbop_responses as r')
+                  ->whereColumn('r.pwdpinfos_id', 'a.pwdpinfos_id')
+                  ->limit(1);
+            })
+            ->select(
+                'pwdpinfos.id as pwdpinfos_id',
+                DB::raw("CONCAT(pwdpinfos.firstname, ' ', pwdpinfos.lastname) as studentname"),
+                'a.cnic',
+                'a.phone',
+                'a.name as accountname',
+                'a.father_spouse_name',
+                DB::raw("COALESCE(d.name, 'N/A') as district"),
+                DB::raw("COALESCE(t.name, 'N/A') as tehsil"),
+                'h.school',
+                'a.beneficiary_status'
+            )
+            ->orderBy('pwdpinfos.id')
+            ->get();
+
+        $count = DB::table('pwdpinfos')
+            ->leftJoin('hc_accounts as a', 'a.pwdpinfos_id', '=', 'pwdpinfos.id')
+            ->join('himmatcards as h', function($join) {
+                $join->on('h.pwdpinfos_id', '=', 'a.pwdpinfos_id')
+                     ->where('h.sed', '=', 2);
+            })
+            ->where(function($q) {
+                $q->whereRaw('LENGTH(a.cnic) <> 13')
+                  ->orWhereRaw('LENGTH(a.phone) <> 11')
+                  ->orWhereNull('a.name')
+                  ->orWhere('a.name', 'LIKE', 'null')
+                  ->orWhere('a.name', 'LIKE', 'nill')
+                  ->orWhereNull('a.cnic_issuedate')
+                  ->orWhere('a.cnic_issuedate', '=', '');
+            })
+            ->whereNotExists(function($q) {
+                $q->select(DB::raw(1))
+                  ->from('hcbop_responses as r')
+                  ->whereColumn('r.pwdpinfos_id', 'a.pwdpinfos_id')
+                  ->limit(1);
+            })
+            ->count();
+
+        return view('sedverifier.sedissuelist', [
+            'responses' => $responses,
+            'count'     => $count,
+        ]);
+    }
+
+    public function bopIssues()
+    {
+        ini_set('max_execution_time', 900);
+
+        $excludedMessages = [
+            'General Processing Error',
+            'transaction id already exist',
+            'Agent data not found.',
+            'Verification Service is down',
+            'Account can not be opened at this time. Please retry.',
+            'Service down. Please try again later!',
+            'User data already exist',
+            'BLB account already exist with same A/C class.',
+            'User data already exist.'
+        ];
+
+        $responses = DB::table('hcbop_responses as h')
+            ->leftJoin('himmatcards as hc', 'hc.pwdpinfos_id', '=', 'h.pwdpinfos_id')
+            ->leftJoin('pwdpinfos as p', 'p.id', '=', 'h.pwdpinfos_id')
+            ->leftJoin('bdistricts as d', 'd.id', '=', 'p.district')
+            ->where('hc.sed', '=', 2)
+            ->whereNotNull('h.responseCode')
+            ->where('h.responseCode', '<>', 200)
+            ->whereNotIn('h.responseMessage', $excludedMessages)
+            ->select(
+                DB::raw("CONCAT(COALESCE(p.firstname,''),' ',COALESCE(p.lastname,'')) as name"),
+                'p.cnic',
+                'p.id as pwdpinfos_id',
+                DB::raw("COALESCE(d.name,'N/A') as district"),
+                DB::raw("EXISTS(SELECT 1 FROM sededits s WHERE s.pwdpinfos_id = p.id) as is_updated")
+            )
+            ->groupBy('p.id', 'p.firstname', 'p.lastname', 'p.cnic', 'p.district', 'd.name')
+            ->get();
+
+        $count = DB::table('hcbop_responses as h')
+            ->leftJoin('himmatcards as hc', 'hc.pwdpinfos_id', '=', 'h.pwdpinfos_id')
+            ->where('hc.sed', '=', 2)
+            ->whereNotNull('h.responseCode')
+            ->where('h.responseCode', '<>', 200)
+            ->whereNotIn('h.responseMessage', $excludedMessages)
+            ->distinct('h.pwdpinfos_id')
+            ->count('h.pwdpinfos_id');
+
+        return view('sedverifier.bopissueslist', [
+            'responses' => $responses,
+            'count'     => $count,
+        ]);
+    }
+
+    public function edit($pwdpinfos_id)
+    {
+        $account = DB::table('hc_accounts')->where('pwdpinfos_id', $pwdpinfos_id)->first();
+        if (! $account) {
+            return redirect()->route('sed.verifier.issues')
+                         ->with('message', 'HC account not found for the selected record.');
+        }
+
+        $personalInfo = DB::table('pwdpinfos')->where('id', $pwdpinfos_id)->first();
+        $districts    = DB::table('bdistricts')->select('id', 'name')->orderBy('name')->get();
+
+        $tehsils = collect();
+        if ($account->district) {
+            $tehsils = DB::table('btehsils')
+                ->where('bdistricts_id', $account->district)
+                ->select('id', 'name')->orderBy('name')->get();
+        }
+
+        $guardians = collect();
+        if (isset($account->beneficiary_status) && $account->beneficiary_status === 'guardian') {
+            $guardians = DB::table('guardians')
+                ->where('pwdpinfos_id', $account->pwdpinfos_id)
+                ->get();
+
+            foreach ($guardians as $guardian) {
+                $guardian->district_name = $guardian->district
+                    ? (DB::table('bdistricts')->where('id', $guardian->district)->value('name') ?? 'N/A')
+                    : 'N/A';
+
+                $guardian->tehsil_name = $guardian->tehsil
+                    ? (DB::table('btehsils')->where('id', $guardian->tehsil)->value('name') ?? 'N/A')
+                    : 'N/A';
+            }
+        }
+
+        $history = DB::table('sededits')
+            ->where('pwdpinfos_id', $pwdpinfos_id)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('sedverifier.sedEdit', [
+            'account'      => $account,
+            'personalInfo' => $personalInfo,
+            'guardians'    => $guardians,
+            'history'      => $history,
+            'districts'    => $districts,
+            'tehsils'      => $tehsils,
+        ]);
+    }
+
+    public function update(Request $request, $pwdpinfos_id)
+    {
+        $request->validate([
+            'name'           => 'required|string|max:255',
+            'cnic'           => 'required|string|max:15',
+            'gender'         => 'required|string',
+            'cnic_issuedate' => 'required|date',
+        ]);
+
+        $account = DB::table('hc_accounts')->where('pwdpinfos_id', $pwdpinfos_id)->first();
+        if (! $account) {
+            return redirect()->route('sed.verifier.issues')
+                         ->with('message', 'HC account not found.');
+        }
+
+        $original = (array) $account;
+        $input    = $request->except(['_token']);
+
+        if (isset($input['cnic_issuedate']) && !empty($input['cnic_issuedate'])) {
+            try {
+                $input['cnic_issuedate'] = \Carbon\Carbon::parse($input['cnic_issuedate'])->format('d-m-Y');
+            } catch (\Exception $e) {}
+        }
+
+        $updates = [];
+        foreach ($input as $field => $value) {
+            if ($field === 'guardians') continue;
+
+            if (in_array($field, [
+                'id','pwdpinfos_id','created_at','updated_at',
+                'registrations_id','registration_id','registeration_id',
+                'sed','SED','segment_id','segment_name',
+                'directorverification','int_flag','campofficer_id',
+                'soft_del','batch_no','account_no','account_status',
+                'cardstatus','adate','retrieval_ref_no','data_ex_check',
+                'apicheck','trans_issues','trans_send','guardian_update',
+                'card_no','bvs','remarks','bvs_status','updated_bvs_status',
+                'camp_date','camp_photo','cash_from','updated_by',
+                'pending_acc','relationship'
+            ])) continue;
+
+            if (array_key_exists($field, $original) && $original[$field] != $value) {
+                $updates[$field] = $value;
+                DB::table('sededits')->insert([
+                    'pwdpinfos_id'    => $pwdpinfos_id,
+                    'fieldname'       => $field,
+                    'changein_fields' => $original[$field] . ' => ' . $value,
+                    'created_at'      => now(),
+                    'updated_at'      => now(),
+                ]);
+            }
+        }
+
+        if (! empty($updates)) {
+            $updates['updated_at'] = now();
+            DB::table('hc_accounts')->where('pwdpinfos_id', $pwdpinfos_id)->update($updates);
+        }
+
+        if (isset($original['beneficiary_status']) && $original['beneficiary_status'] === 'guardian') {
+            $guardiansInput = $request->input('guardians', []);
+            foreach ($guardiansInput as $gId => $gData) {
+                $origG = (array) DB::table('guardians')->where('id', $gId)->first();
+                if (empty($origG)) continue;
+
+                if (isset($gData['cnic_issuedate']) && !empty($gData['cnic_issuedate'])) {
+                    try {
+                        $gData['cnic_issuedate'] = \Carbon\Carbon::parse($gData['cnic_issuedate'])->format('d-m-Y');
+                    } catch (\Exception $e) {}
+                }
+
+                $gUpdates = [];
+                foreach ($gData as $gf => $gv) {
+                    if (in_array($gf, ['id','pwdpinfos_id','created_at','updated_at','district_name','tehsil_name'])) continue;
+                    if (array_key_exists($gf, $origG) && $origG[$gf] != $gv) {
+                        $gUpdates[$gf] = $gv;
+                        DB::table('sededits')->insert([
+                            'pwdpinfos_id'    => $pwdpinfos_id,
+                            'fieldname'       => $gf,
+                            'changein_fields' => $origG[$gf] . ' => ' . $gv,
+                            'created_at'      => now(),
+                            'updated_at'      => now(),
+                        ]);
+                    }
+                }
+
+                if (! empty($gUpdates)) {
+                    $gUpdates['updated_at'] = now();
+                    DB::table('guardians')->where('id', $gId)->update($gUpdates);
+                }
+            }
+        }
+
+        return redirect()->route('sed.verifier.edit', $pwdpinfos_id)
+                     ->with('message', 'Changes saved successfully.');
+    }
+}

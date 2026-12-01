@@ -1,0 +1,212 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('') }}
+        </h2>
+
+        <div class="py-12">
+            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+                <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg">
+                    <x-jet-welcome />
+                    @section('content')
+                        <div class="">
+                            <header style="background-color:#2d3748;;  padding : 5px;">
+
+                        </div>
+                        <div class="bg-white m-3 p-3" style="min-height: calc(100vh - 75px);">
+
+                            {{-- Links for pagination --}}
+                            <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"
+                                rel="stylesheet">
+                            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+                            <link rel="stylesheet" href="https://cdn.datatables.net/1.10.2/css/jquery.dataTables.min.css">
+                            <script type="text/javascript" src="https://cdn.datatables.net/1.10.2/js/jquery.dataTables.min.js"></script>
+                            <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+                            {{-- End Links for pagination --}}
+                             <!-- Google tag (gtag.js) -->
+     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEJMNHHFKH"></script>
+     <script>
+       window.dataLayer = window.dataLayer || [];
+       function gtag(){dataLayer.push(arguments);}
+       gtag('js', new Date());
+       gtag('config', 'G-MEJMNHHFKH');
+     </script>
+
+
+                            <head>
+
+                                <link rel='stylesheet'
+                                    href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css'>
+
+                                <link rel='stylesheet'
+                                    href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-beta/css/bootstrap.min.css'>
+
+                                <link rel='stylesheet'
+                                    href='https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.4.1/css/mdb.min.css'>
+                                <link rel="stylesheet" href="/css/style1.css">
+
+                            </head>
+
+
+
+
+
+
+                            <!-- registration <button> css -->
+                            <style>
+                                .button {
+                                    border: none;
+                                    color: white;
+                                    padding: 5px 10px;
+                                    text-align: center;
+                                    text-decoration: none;
+                                    display: inline-block;
+                                    font-size: 14px;
+                                    margin: 2px 1.5px;
+                                    transition-duration: 0.4s;
+                                    cursor: pointer;
+                                }
+
+                                .button1 {
+                                    background-color: white;
+                                    color: black;
+                                    border: 2px solid #4CAF50;
+                                    border-radius: 6px;
+                                }
+
+                                .button1:hover {
+                                    background-color: #4CAF50;
+                                    color: white;
+                                    border-radius: 6px;
+                                }
+                            </style>
+                            <!-- <button> registration css -->
+                            </header>
+
+
+
+                            <?php
+                            
+                            $i = 1;
+                            
+                            ?>
+
+                            <div class="container mt-4">
+
+
+                                <div class="card mb-4">
+
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12">
+
+                                                <h1 class="pt-3 pb-4 text-center font-bold font-up danger-text">Board
+                                                    Statistics</h1>
+                                            </div>
+                                        </div>
+
+                                        <!-- Grid row -->
+
+
+
+                                        <table id="myTable" class="table table-bordered red-border text-center">
+
+                                            <thead>
+
+                                                <tr>
+
+                                                    <th><strong>#</strong></th>
+
+                                                    <th><strong>Doctor Name</strong></th>
+                                                    <th><strong>Board Date</strong></th>
+                                                    <th><strong>No of PWDs</strong></th>
+                                                    <th><strong>MS</strong></th>
+                                                    <th><strong>No of PWDs</strong></th>
+
+                                                </tr>
+
+                                            </thead>
+
+
+
+
+
+                                            <tbody>
+
+                                                @foreach ($msdoc as $msdoc)
+                                                    <tr>
+
+                                                        <th>{{ $i }}</th>
+
+
+
+
+
+                                                        <td>{{ $msdoc->docfname }} {{ $msdoc->doclname }}:
+                                                            {{ $msdoc->pmdc }}</td>
+
+
+
+
+                                                        <td>{{ $msdoc->docdate }}</td>
+
+
+                                                        <td>{{ $msdoc->docpwd }}</td>
+                                                        @if (empty($msdoc->cmdhq))
+                                                            <td>Pending</td>
+                                                        @else
+                                                            <td>{{ $msdoc->cmdhq }}</td>
+                                                        @endif
+                                                        <td>{{ $msdoc->mspwd }}</td>
+
+                                                        <?php $i++; ?>
+
+                                                    </tr>
+                                                @endforeach
+
+                                            </tbody>
+
+
+
+                                        </table>
+
+
+
+                                    </div>
+
+                                </div>
+
+
+
+
+
+                                </p>
+                                <script type="text/javascript" src="jquery.dataTables.js"></script>
+                                <script type="text/javascript" src="dataTables.filter.html.js"></script>
+                                <script type="text/javascript">
+                                    $(document).ready(function() {
+                                        $('#example').dataTable({
+                                            "columnDefs": [{
+                                                type: "phoneNumber",
+                                                targets: 0
+                                            }]
+                                        });
+                                    });
+                                </script>
+
+                                &nbsp;
+                            </div>
+
+                            {{-- script for pagination --}}
+                            <script>
+                                $(document).ready(function() {
+                                    $('#myTable').dataTable();
+                                });
+                            </script>
+                            {{-- End script for pagination --}}
+                        @endsection
+                    </div>
+
+                </div>
+            </div>
+</x-app-layout>

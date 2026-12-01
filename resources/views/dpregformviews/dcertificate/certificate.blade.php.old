@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate</title>
+   
+   
+</head>
+<body>
+  <div class="border-pattern">
+      <div class="content">
+
+          <div class="inner-content">
+              @forelse($pwdpinfos as $pwdpinfo)
+
+              {{-- <div class="img">
+            <img  src="{{asset('/uploads/'.$pwdpinfo->image)}}" alt="Image {{$pwdpinfo->image}}" style="max-width:100px;" />
+
+              </div>   --}}
+              
+              
+                <table style="border: 1px solid black;" class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th><img  src="{{asset('/uploads/profileimg/'.$pwdpinfo->image)}}" alt="Image {{$pwdpinfo->image}}" style="max-width:100px;" /></th>
+                      <th colspan="2">GOVERNMENT OF THE PUNJAB <br>
+                      SOCIAL WELFARE, AND BAIT-UL-MAAL DEPARTMENT <br>
+                      (PROVINCIAL COUNCIL FOR THE REHABILITATION OF DISABLE PERSONS)
+                      </th>
+                     
+                    </tr>
+                  </thead>
+                  <tbody>
+                   <tr>
+                    <td colspan="3" style="text-align: right;"><b>Reg. No:</b>&nbsp&nbsp{{$pwdpinfo->regnum}}<br>
+                     <b> Dated: </b>&nbsp&nbsp{{$pwdpinfo->adate}}
+                    </td>
+                  </tr>
+                    <tr>
+                      <td></td>
+                      <th ><b><u>DISABILITY CERTIFICATE</u></b><br>
+                        ASSESSMENT BOARD FOR THE DISABLED PERSONS DISTRICT LAHORE
+                      </th>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">
+                       <b> 1-Name:</b>&nbsp&nbsp{{$pwdpinfo->firstname}} {{$pwdpinfo->lastname}}
+                      </td>
+                      <td colspan="2">
+                       <b> 2-{{$pwdpinfo->relationship}}:</b>&nbsp&nbsp{{$pwdpinfo->father_spouse_name}}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">
+                       <b> 3-Marital Status:</b>&nbsp&nbsp{{$pwdpinfo->maritalstatus}}
+                      </td>
+                      <td colspan="2">
+                        <b>4-NIC/CNIC/NICOP NO:</b>&nbsp&nbsp{{$pwdpinfo->cnic}}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">
+                        <b>5-Date of Birth:</b>&nbsp&nbsp{{$pwdpinfo->dob}}
+                      </td>
+                      <td colspan="2">
+                        @foreach ($typeofds as $typeofd)
+                        @if($pwdpinfo->typeofd == $typeofd->id  )
+                        <b>6-Type of Disability:</b>&nbsp&nbsp{{$typeofd->name}}
+                         @endif
+                         @endforeach
+                        
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">
+                       <b> 7-Qualification:</b>&nbsp&nbsp{{$pwdpinfo->qualification}}
+                      </td>
+                      <td colspan="2">
+                        @foreach ($natureofds as $natureofd)
+                        @if($pwdpinfo->natureofd == $natureofd->id  )
+                       <b> 8-Nature of Disability:</b>&nbsp&nbsp{{$natureofd->name}}
+                         @endif
+                         @endforeach
+                        
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">
+                        @foreach ($causeofds as $causeofd)
+                        @if($pwdpinfo->causeofd == $causeofd->id  )
+                        <b>9-Cause of Disability:</b>&nbsp&nbsp{{$causeofd->name}}
+                         @endif
+                         @endforeach
+                      
+                      </td>
+                    </tr>
+                      <tr>
+                        <td colspan="3">
+                        <b>10-Permanent Address:</b>&nbsp&nbsp{{$pwdpinfo->paddress}}
+                        </td>
+                    </tr>
+                    <tr>
+                      <td colspan="3">
+                     <b> 11-Present Address:</b>&nbsp&nbsp{{$pwdpinfo->paddress}}
+                      </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">
+                      <b>12-Finding of Board (Fit to Work):</b>&nbsp&nbsp{{$pwdpinfo->fittowork}}
+                    </td>
+                    <td colspan="2">
+                      
+                    </td>
+                    <td colspan="2">
+                      
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="3">
+                    <b>13-Recommendation of the Board:</b>&nbsp&nbsp{{$pwdpinfo->fitjob}}<br>
+                    {{$pwdpinfo->prosthesis}} <br>
+                    {{$pwdpinfo->dtraining}}<br>
+                    {{$pwdpinfo->equipment}}<br>
+                    {{$pwdpinfo->mtreatment}}<br>
+                    </td>
+                </tr>
+                <tr>
+                  <th>
+                  </th>
+                  <th colspan="2">
+                  This Certificate has Generated by MIS, therefore no signature is required & this certificate can be verified at (dpmis.punjab.gov.pk)
+                </th>
+                <th>
+                </th>
+                  {{-- <th colspan="2">
+                    Deputy Director Social Welfare<br>
+                    Secretary Disability Assessment Board<br>
+                    District Lahore.
+                  </th>
+                  <th colspan="2">
+                    Medical Superintendent/Chairman<br>
+                    diability Assessment Board<br>
+                    District Lahore.
+                  </th> --}}
+                  <td colspan="2">
+                    
+                  </td>
+                </tr>
+                  </tbody>
+                </table>
+               
+               
+            {{-- <h1>Certificate</h1>
+              <h2>of Excellence</h2>
+              <h3>This Certificate Is Proudly Presented To</h3>
+              <p>Jane Doe</p>
+              <h3>Has Completed</h3>
+              <p>PrintCSS Basics Course</p>
+              <h3>On</h3>
+              <p>Feburary 5, 2021</p>
+              <div class="badge"> --}}
+                @empty
+                <p>No users</p>
+                @endforelse
+              {{-- </div> --}}
+          </div>
+      </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himmat Card Verification Portal - Official SOP & System Remarks Manual</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Noto Nastaliq Urdu -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --primary-dark: #0f172a;
+            --primary-light: #2563eb;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f1f5f9;
+            color: #334155;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .urdu {
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+            direction: rtl;
+            text-align: right;
+            line-height: 2.1;
+        }
+
+        /* Floating Action Bar (Hidden on print) */
+        .floating-action-bar {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            z-index: 9999;
+            display: flex;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 18px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 8px 22px;
+            border-radius: 30px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-print:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+            color: #fff;
+        }
+
+        /* Manual Document Container */
+        .manual-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Header */
+        .doc-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3c72 50%, #1e40af 100%);
+            color: #ffffff;
+            padding: 40px 50px 32px;
+            position: relative;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .doc-header .gov-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .doc-header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .doc-header .subtitle {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .doc-header .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .doc-header .meta-bar span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Content Body */
+        .doc-body {
+            padding: 40px 50px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-top: 40px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary-light);
+            font-size: 1.3rem;
+        }
+
+        /* Custom Tables */
+        .manual-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.92rem;
+        }
+
+        .manual-table thead th {
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 13px 15px;
+            border-bottom: 2px solid var(--border);
+            border-right: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .manual-table thead th:last-child {
+            border-right: none;
+        }
+
+        .manual-table tbody td {
+            padding: 13px 15px;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .manual-table tbody td:last-child {
+            border-right: none;
+        }
+
+        .manual-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .manual-table tbody tr:nth-child(even) {
+            background-color: #fbfcfe;
+        }
+
+        .manual-table tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Alert Box Styles */
+        .msg-badge {
+            display: block;
+            background: #f1f5f9;
+            border-left: 4px solid #64748b;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .msg-badge.error {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .msg-badge.success {
+            background: #f0fdf4;
+            border-left-color: #22c55e;
+            color: #166534;
+        }
+
+        .msg-badge.warning {
+            background: #fffbeb;
+            border-left-color: #f59e0b;
+            color: #92400e;
+        }
+
+        .msg-badge.info {
+            background: #eff6ff;
+            border-left-color: #3b82f6;
+            color: #1e40af;
+        }
+
+        .solution-text {
+            font-size: 0.88rem;
+            color: #334155;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px dashed #cbd5e1;
+            margin-top: 6px;
+        }
+
+        .solution-text strong {
+            color: #0f172a;
+        }
+
+        .flowchart-card {
+            background: #0f172a;
+            color: #38bdf8;
+            border-radius: 8px;
+            padding: 22px;
+            margin: 20px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        /* Sign-off Sheet */
+        .approval-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 25px 30px;
+            margin-top: 40px;
+        }
+
+        .sign-line {
+            border-top: 1px solid #94a3b8;
+            margin-top: 55px;
+            padding-top: 8px;
+            text-align: center;
+            font-size: 0.88rem;
+            color: #334155;
+        }
+
+        /* Print Specific Styling */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10.5pt;
+            }
+
+            .floating-action-bar {
+                display: none !important;
+            }
+
+            .manual-container {
+                max-width: 100% !important;
+                margin: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+
+            .doc-header {
+                padding: 25px 25px 20px !important;
+                background: #1e293b !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .doc-body {
+                padding: 20px 15px !important;
+            }
+
+            .section-title {
+                margin-top: 25px;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .manual-table {
+                break-inside: auto;
+                page-break-inside: auto;
+                font-size: 9pt;
+            }
+
+            .manual-table tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .page-break {
+                page-break-before: always;
+                break-before: page;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Print / Save PDF Button -->
+    <div class="floating-action-bar">
+        <button class="btn-print" onclick="window.print()">
+            <i class="fas fa-file-pdf"></i> Print / Save as PDF
+        </button>
+    </div>
+
+    <div class="manual-container">
+        <!-- Header -->
+        <div class="doc-header">
+            <div class="gov-badge">
+                <i class="fas fa-shield-alt"></i> Government of Punjab &bull; Social Welfare & Bait-ul-Maal Department
+            </div>
+            <h1>Himmat Card Verification Portal</h1>
+            <div class="subtitle">Complete Standard Operating Procedure (SOP) & Technical Specification Manual for
+                Database-Driven User Remarks</div>
+            <div class="meta-bar">
+                <span><i class="fas fa-link"></i> Endpoint: /himmatcard-verification</span>
+                <span><i class="fas fa-database"></i> Database: MySQL (pwdlive)</span>
+                <span><i class="fas fa-users"></i> Target: Certified PWDs (Not Fit to Work)</span>
+                <span><i class="fas fa-file-signature"></i> Prepared for Leadership Approval</span>
+                <span><i class="fas fa-calendar-alt"></i> Updated: November 2026</span>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="doc-body">
+
+            <!-- Section 1: Executive Overview -->
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i> 1. Executive Summary & Purpose (تعارف اور مقصد)
+            </div>
+            <p>
+                The <strong>Himmat Card Verification Portal</strong> serves as the central citizen-facing and
+                administrative interface where beneficiaries (Persons with Disabilities - PWDs), field officers,
+                helpline operators, and leadership can track real-time progress by entering a 13-digit CNIC.
+            </p>
+            <p>
+                To eliminate technical confusion, <strong>all raw database responses, bank error codes, and field
+                    statuses have been mapped to standardized, user-friendly English & natural Urdu remarks</strong>.
+                This manual details the complete mapping logic across all stages for formal departmental review and
+                official approval.
+            </p>
+
+            <!-- Database Architecture Summary Table -->
+            <div class="section-title">
+                <i class="fas fa-table"></i> 2. Master Database Reference Matrix (ڈیٹابیس حوالہ جات)
+            </div>
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Lifecycle Stage</th>
+                        <th style="width: 25%;">Database Table</th>
+                        <th style="width: 25%;">Key Driving Column(s)</th>
+                        <th style="width: 25%;">Purpose & Remarks Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Disability Demographics & PMT</strong></td>
+                        <td><code>pwdpinfos</code></td>
+                        <td><code>cnic</code>, <code>pmtscore</code>, <code>id</code></td>
+                        <td>PWD registration & poverty threshold score (&le; 45)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Medical Assessment</strong></td>
+                        <td><code>assessmentreports</code></td>
+                        <td><code>fittowork</code>, <code>regn</code>, <code>regdep</code></td>
+                        <td>Checks "Not Fit to Work" & active disability certificate</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cross-Department Benefits</strong></td>
+                        <td><code>pwdconcessions</code><br><code>pwdconcessioncnic</code></td>
+                        <td><code>bisp</code>, <code>zakat</code>, <code>pespa</code>, <code>job</code></td>
+                        <td>Exclusion checks for BISP, Zakat, PSPA, or Govt employment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DD Assignment</strong></td>
+                        <td><code>himmatcards</code></td>
+                        <td><code>assigned_to</code></td>
+                        <td>Tracks Step 1: Verification assigned to field officer</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Field Verification</strong></td>
+                        <td><code>hc_verifier</code></td>
+                        <td><code>verification_status</code></td>
+                        <td>Tracks Step 2: 6 distinct verification outcomes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deputy Director (DD) Approval</strong></td>
+                        <td><code>himmatcards</code></td>
+                        <td><code>verified</code></td>
+                        <td>Tracks Step 3: Approved, Pending (NULL), or Rejected</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bank Account Opening (BOP)</strong></td>
+                        <td><code>hcbop_responses</code></td>
+                        <td><code>responsemessage</code>, <code>responseCode</code></td>
+                        <td>Tracks Step 4: BOP account creation errors & solutions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Director PCRDP Approval</strong></td>
+                        <td><code>hcbop_topups</code><br><code>hc_accounts</code></td>
+                        <td><code>director_verification</code></td>
+                        <td>Tracks Step 5: Final provincial top-up clearance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Disbursement & Transactions</strong></td>
+                        <td><code>hcboptrans_responses</code></td>
+                        <td><code>responseCode</code>, <code>responseMessage</code>, <code>created_at</code></td>
+                        <td>Tracks Step 6: Quarterly payment credits & failed transaction sharing errors</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Biometric & Death Lifecycle</strong></td>
+                        <td><code>hc_accounts</code></td>
+                        <td><code>bvs_status</code>, <code>updated_bvs_status</code></td>
+                        <td>PWD Died (9), Guardian Died (10), CNIC Expired (12)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- Section 2.1: Initial Eligibility & Concession Disqualification Matrix -->
+            <div class="section-title">
+                <i class="fas fa-filter"></i> 2.1 Initial Screening & Concessions Disqualification Matrix (ابتدائی جانچ
+                پڑتال اور مراعات)
+            </div>
+            <p>
+                When a CNIC is entered, the portal first evaluates baseline eligibility (Certificate status, "Not Fit to
+                Work", PMT score &le; 45) and cross-departmental financial assistance (BISP, Zakat, PSPA, Job). If
+                disqualified at this initial gate, the applicant receives one of the following official messages:
+            </p>
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Condition / Trigger</th>
+                        <th style="width: 45%;">Official Remark (English)</th>
+                        <th style="width: 30%;">Official Remark (Urdu)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Assessment / Certificate In Progress</strong><br><small
+                                class="text-muted"><code>assessmentreports.id IS NULL</code></small></td>
+                        <td>
+                            <div class="msg-badge error">You are not eligible. Your certificate is in progress. Please
+                                visit your District Social Welfare Office to get your certificate activated.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ اہل نہیں ہیں۔ آپ کا معذوری سرٹیفکیٹ ابھی تیاری کے
+                                مراحل میں ہے۔ اپنے معذوری سرٹیفکیٹ کو لائیو / فعال کروانے کے لیے ضلعی دفتر سوشل ویلفیئر
+                                سے رجوع کریں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Disability Classification Not Certified</strong><br><small
+                                class="text-muted"><code>regdep NOT LIKE 'd%'</code></small></td>
+                        <td>
+                            <div class="msg-badge error">You are not eligible. In your assessment, your disability
+                                status is not certified as Disabled.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ اہل نہیں ہیں۔ آپ کے اسیسمنٹ ریکارڈ کے مطابق معذوری کی
+                                تصدیق نہیں ہوئی ہے۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fit to Work Undefined</strong><br><small
+                                class="text-muted"><code>fittowork IS NULL</code></small></td>
+                        <td>
+                            <div class="msg-badge warning">Your Fit to Work is not defined. Please visit your District
+                                Social Welfare Office.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ کے معذوری سرٹیفکیٹ میں کام کرنے کی اہلیت (Fit to Work)
+                                کا اندراج نہیں ہے۔ برائے مہربانی اپنے ضلعی دفتر سوشل ویلفیئر سے رجوع کریں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fit to Work Certified</strong><br><small
+                                class="text-muted"><code>fittowork = 'Yes'</code></small></td>
+                        <td>
+                            <div class="msg-badge error">Himmat Card is only for people who are Not Fit to Work.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">ہمت کارڈ صرف ان معذور افراد کے لیے ہے جو کام کرنے کے اہل
+                                نہیں (Not Fit to Work) ہیں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>PMT Score Unregistered</strong><br><small
+                                class="text-muted"><code>pmtscore IS NULL OR > 45</code></small></td>
+                        <td>
+                            <div class="msg-badge error">You are not eligible. Your PMT score is not registered. Please
+                                visit the Benazir Income Support Program (BISP) office to register your PMT score.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ اہل نہیں ہیں۔ آپ کا پی ایم ٹی سکور رجسٹرڈ نہیں ہے۔
+                                برائے مہربانی پی ایم ٹی سکور کے اندراج کے لیے بے نظیر انکم سپورٹ پروگرام (BISP) کے دفتر
+                                سے رجوع کریں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>BISP Kafaalat Concession</strong><br><small
+                                class="text-muted"><code>pwdconcessioncnic.bisp = 2</code></small></td>
+                        <td>
+                            <div class="msg-badge error">You are already taking fund from Benazir Income Support
+                                Programme (BISP). Under government policy, you cannot avail facility of Himmat Card.
+                            </div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ بے نظیر انکم سپورٹ پروگرام سے پہلے سے فنڈ لے رہے ہیں
+                                اس لیے ہمت کارڈ کے اہل نہیں ہیں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zakat Guzara Allowance</strong><br><small
+                                class="text-muted"><code>pwdconcessioncnic.zakat = 1</code></small></td>
+                        <td>
+                            <div class="msg-badge error">You are already taking fund from Zakat & Ushr Department. Under
+                                government policy, you cannot avail facility of Himmat Card.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ محکمہ زکوٰۃ سے پہلے سے فنڈ لے رہے ہیں اس لیے ہمت کارڈ
+                                کے اہل نہیں ہیں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Humqadam / PSPA Program</strong><br><small
+                                class="text-muted"><code>pwdconcessioncnic.pespa = 1</code></small></td>
+                        <td>
+                            <div class="msg-badge error">You are already taking stipend from Punjab Social Protection
+                                Authority (PSPA / Humqadam). Under government policy, you cannot avail facility of
+                                Himmat Card.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ پی ایس پی اے ہم قدم سے پہلے سے وظیفہ لے رہے ہیں اس لیے
+                                ہمت کارڈ کے اہل نہیں ہیں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Govt / Quota Employment</strong><br><small
+                                class="text-muted"><code>pwdconcessioncnic.job = 2</code></small></td>
+                        <td>
+                            <div class="msg-badge error">You are employed. Under government policy, you cannot avail the
+                                facility of Himmat Card.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ ملازمت کر رہے ہیں اس لیے حکومتی پالیسی کے مطابق آپ ہمت
+                                کارڈ کے اہل نہیں ہیں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Other Department Benefits</strong><br><small
+                                class="text-muted"><code>pwdconcessions NOT EMPTY</code></small></td>
+                        <td>
+                            <div class="msg-badge error">You are already taking fund from one of these departments.
+                                Unfortunately, you cannot avail facility of Himmat Card.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ پہلے سے کسی سرکاری محکمے سے فنڈ لے رہے ہیں اس لیے ہمت
+                                کارڈ کے اہل نہیں ہیں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phase Quota Exhausted</strong><br><small
+                                class="text-muted"><code>Clean eligibility, phase full</code></small></td>
+                        <td>
+                            <div class="msg-badge info">Eligible for the Himmat Card; however, the applicant cannot be
+                                included in the current phase as the allocated quota for previous phases has been
+                                completed, as per departmental instructions. The case will be considered for inclusion
+                                once further instructions are received from the department.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ ہمت کارڈ کے لیے اہل ہیں؛ تاہم محکمانہ ہدایات کے مطابق
+                                سابقہ مراحل کا مختص کوٹہ مکمل ہونے کی وجہ سے سائل کو موجودہ مرحلے میں شامل نہیں کیا جا
+                                سکتا۔ محکمہ کی جانب سے مزید ہدایات موصول ہونے پر اس کیس پر غور کیا جائے گا۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cross-Department Data Pending</strong><br><small
+                                class="text-muted"><code>Status pending from other departments</code></small></td>
+                        <td>
+                            <div class="msg-badge warning">Your data is pending for verification from other departments like Zakat, Job, PSPA, BISP. Please wait.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">دیگر محکموں (جیسے زکوٰۃ، ملازمت، پی ایس پی اے، بی آئی ایس پی) سے آپ کا ڈیٹا تصدیق کے لیے زیرِ التواء ہے۔ برائے مہربانی انتظار فرمائیں۔</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- Section 2.2: Step 1: Assignment to Field Verifier -->
+            <div class="section-title">
+                <i class="fas fa-user-check"></i> 2.2 Step 1: Assignment to Field Verifier (`himmatcards.assigned_to`)
+            </div>
+            <p>
+                When an application enters the Himmat Card pipeline, the Deputy Director assigns it to a Field Verifier. The status is evaluated based on the <code>himmatcards.assigned_to</code> column:
+            </p>
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Database Condition</th>
+                        <th style="width: 45%;">Official Remark (English)</th>
+                        <th style="width: 30%;">Official Remark (Urdu)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Assigned to Verifier</strong><br><small class="text-muted"><code>assigned_to IS NOT NULL AND != 0</code></small></td>
+                        <td><div class="msg-badge success">Your application has been assigned to a verifier for verification. The verification process will be completed as soon as possible.</div></td>
+                        <td><div class="urdu font-weight-bold">آپ کی درخواست تصدیق کے لیے ویریفائر کو تفویض کر دی گئی ہے۔ تصدیق کا عمل جلد از جلد مکمل کر لیا جائے گا۔</div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pending Assignment</strong><br><small class="text-muted"><code>assigned_to IS NULL OR = 0</code></small></td>
+                        <td><div class="msg-badge warning">Your verification is pending due to your application not assigned to verifier.</div></td>
+                        <td><div class="urdu font-weight-bold">آپ کی تصدیق کا عمل زیرِ التواء ہے کیونکہ آپ کی درخواست ابھی تک ویریفائر کو تفویض نہیں کی گئی ہے۔</div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- Section 3: Field Verification Remarks (hc_verifier) -->
+            <div class="section-title">
+                <i class="fas fa-search-location"></i> 3. Step 2: Field Verification Remarks (`hc_verifier`)
+            </div>
+            <p>
+                The field verification status is queried from the <code>hc_verifier</code> table based on the
+                applicant's <code>pwdpinfos_id</code>. Remarks are displayed under <strong>Step 2 Circle</strong> on the
+                progress timeline and in the <strong>Current Status</strong> card:
+            </p>
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">Database Value (`verification_status`)</th>
+                        <th style="width: 42%;">User-Friendly Remark (English)</th>
+                        <th style="width: 40%;">User-Friendly Remark (Urdu)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-success px-2 py-1">Verified</span></td>
+                        <td>
+                            <div class="msg-badge success">Your verification has been successfully completed by the Field Verifier. Your application is now pending approval from the Deputy Director. Please wait for further updates.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">فیلڈ ویریفائر کی جانب سے آپ کی تصدیق کامیابی سے مکمل ہو چکی ہے۔ آپ کی درخواست اب ڈپٹی ڈائریکٹر کی منظوری کے لیے زیرِ التواء ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-danger px-2 py-1">Not Found</span></td>
+                        <td>
+                            <div class="msg-badge error">During verification status submitted by verifier not found.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">تصدیق کے دوران فیلڈ ویریفائر کی جانب سے جمع کروایا گیا اسٹیٹس: موجود نہیں پائے گئے۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-dark px-2 py-1">Died</span></td>
+                        <td>
+                            <div class="msg-badge error">You have been marked as deceased by the Field Verifier.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">فیلڈ ویریفائر کی جانب سے انتقال درج کیا گیا ہے۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-danger px-2 py-1">Not Verified</span></td>
+                        <td>
+                            <div class="msg-badge error">You have not been verified as eligible for the Himmat Card by
+                                the Field Verifier.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">فیلڈ ویریفائر کی جانب سے ہمت کارڈ کے لیے آپ کی اہلیت کی
+                                تصدیق نہیں ہو سکی۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning px-2 py-1">In Progress</span></td>
+                        <td>
+                            <div class="msg-badge warning">Your verification process is currently in progress with the
+                                Field Verifier.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">فیلڈ ویریفائر کی جانب سے آپ کی تصدیق کا عمل جاری ہے۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-danger px-2 py-1">Not Disabled</span></td>
+                        <td>
+                            <div class="msg-badge error">You have been marked as not disabled by the Field Verifier. You
+                                are not eligible.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">فیلڈ ویریفائر کی جانب سے معذوری کی تصدیق نہیں ہو سکی،
+                                لہٰذا آپ ہمت کارڈ کے اہل نہیں ہیں۔</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Section 4: Deputy Director Verification (himmatcards.verified) -->
+            <div class="section-title">
+                <i class="fas fa-clipboard-check"></i> 4. Step 3: Deputy Director Verification Remarks (`himmatcards`)
+            </div>
+            <p>
+                Following field verification, the application moves to the Deputy Director for official verification.
+                This status is read directly from <code>himmatcards.verified</code>:
+            </p>
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Column Value (`himmatcards.verified`)</th>
+                        <th style="width: 40%;">Displayed Remark (English)</th>
+                        <th style="width: 40%;">Displayed Remark (Urdu)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="badge badge-success px-2 py-1">approved</span>
+                            <br><small class="text-muted">Circle: Completed (Green)</small>
+                        </td>
+                        <td>
+                            <div class="msg-badge success">Your application has been approved by the Deputy Director.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">ڈپٹی ڈائریکٹر کی جانب سے آپ کی درخواست منظور کر لی گئی ہے۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="badge badge-warning px-2 py-1">NULL / Pending</span>
+                            <br><small class="text-muted">Circle: Active (Blue)</small>
+                        </td>
+                        <td>
+                            <div class="msg-badge warning">Approval pending from the Deputy Director.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">ڈپٹی ڈائریکٹر کی جانب سے منظوری زیرِ التواء ہے۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="badge badge-danger px-2 py-1">rejected</span>
+                            <br><small class="text-muted">Circle: Rejected (Red)</small>
+                        </td>
+                        <td>
+                            <div class="msg-badge error">Your application has been rejected by the Deputy Director.
+                            </div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">آپ کی درخواست ڈپٹی ڈائریکٹر کی جانب سے مسترد کر دی گئی
+                                ہے۔</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- Section 5: BOP Account Opening Remarks & Solutions (hcbop_responses) -->
+            <div class="section-title">
+                <i class="fas fa-university"></i> 5. Step 4: Bank of Punjab (BOP) Account Opening Errors
+                (`hcbop_responses`)
+            </div>
+            <p>
+                When an application is transmitted to the Bank of Punjab, the response is recorded in
+                <code>hcbop_responses.responsemessage</code>.
+                <br>
+                <strong>System Display Rule:</strong> If the applicant's account is <em>NOT open</em> (failed or
+                processing), generic placeholder tiles are suppressed, and <strong>ONLY the actual error remark and
+                    remedial action</strong> are presented.
+            </p>
+            <div class="alert alert-info py-2 px-3 mb-3"
+                style="border-left: 4px solid #17a2b8; font-size: 0.95rem; background-color: #e8f4fd;">
+                <strong>Mandatory Prefix:</strong> Every error remark from <code>hcbop_responses</code> is explicitly
+                prefixed with:
+                <br><strong>EN:</strong> <code>During account opening process error from BOP side: [Remark]</code>
+                <br><strong>UR:</strong> <code>بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: [پیغام]</code>
+            </div>
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">BOP Technical Response (`responsemessage`)</th>
+                        <th style="width: 38%;">User-Friendly Remark (Bilingual)</th>
+                        <th style="width: 40%;">Recommended Action / Solution (طریقہ کار)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Invalid Mobile Number</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process Error from bop side’s your mobile no is invalid, Please visit the nearest Social Welfare office to correct your phone number.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کا موبائل نمبر درست نہیں ہے۔ اپنا فون نمبر درست کروانے کے لیے برائے مہربانی قریبی سوشل ویلفیئر دفتر سے رجوع کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اصل شناختی کارڈ کے ہمراہ قریبی ضلعی سوشل ویلفیئر دفتر سے
+                                رجوع کر کے اپنا درست موبائل نمبر اپ ڈیٹ کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mobile number already used for another CNIC</strong></td>
+                        <td>
+                            <div class="msg-badge error">Your mobile number is already registered against another CNIC.
+                                So please visit your nearest Social Welfare office for correction of mobile number.
+                            </div>
+                            <div class="urdu">آپ کا موبائل نمبر پہلے سے کسی دوسرے شناختی کارڈ پر رجسٹرڈ ہے۔ برائے
+                                مہربانی موبائل نمبر کی درستی کے لیے قریبی سوشل ویلفیئر دفتر سے رجوع کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اپنے نام پر رجسٹرڈ فعال موبائل نمبر لے کر ضلعی دفتر سوشل
+                                ویلفیئر میں اپ ڈیٹ کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>The provided CNIC is in negative list</strong></td>
+                        <td>
+                            <div class="msg-badge error">Your record is included in the negative list; therefore, you
+                                are not eligible for the Himmat Card.</div>
+                            <div class="urdu">آپ کا ریکارڈ منفی فہرست (Negative List) میں شامل ہے، اس لیے آپ ہمت کارڈ کے
+                                اہل نہیں ہیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> تصدیق کے لیے اصل شناختی کارڈ کے ہمراہ بینک برانچ یا ضلعی
+                                دفتر سوشل ویلفیئر سے رابطہ کریں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Citizen number is not verified</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process error from BOP side: Your data not match in nadra record please visit the social welfare office for data correction.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے کوائف نادرا ریکارڈ سے مطابقت نہیں رکھتے۔ ڈیٹا کی درستی کے لیے برائے مہربانی سوشل ویلفیئر دفتر سے رجوع کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اصل شناختی کارڈ کے ہمراہ ضلعی دفتر سوشل ویلفیئر جا کر اپنے کوائف نادرا کے مطابق درست کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>New identity card has been issued against this citizen number</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process error from BOP side: A new CNIC has been issued against your previous identity card. Kindly visit NADRA to verify your record and get your previous CNIC blocked. Please update your latest CNIC details for further processing.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے سابقہ شناختی کارڈ کے بدلے نیا شناختی کارڈ جاری ہو چکا ہے۔ برائے مہربانی نادرا سے اپنے ریکارڈ کی تصدیق کروائیں اور سابقہ کارڈ بلاک کروائیں، اور مزید کارروائی کے لیے نئے شناختی کارڈ کے کوائف اپ ڈیٹ کروائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> نادرا جا کر پرانا کارڈ منسوخ کروائیں، نادرا توثیق مکمل کروائیں اور نیا جاری شدہ شناختی کارڈ ضلعی دفتر سوشل ویلفیئر میں درج کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Incorrect issue date</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process error from BOP side: Your date provided by the verifier is not correct please visit the social welfare for correction.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: ویریفائر کی جانب سے فراہم کردہ تاریخ درست نہیں ہے۔ درستی کے لیے برائے مہربانی سوشل ویلفیئر دفتر سے رجوع کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اصل شناختی کارڈ کے ساتھ ضلعی دفتر سوشل ویلفیئر سے کوائف و تاریخِ اجرا کی تصحیح کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>CNIC does not exist in NADRA database</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process error from BOP side: Your CNIC does not exist in NADRA records. Please verify your information with NADRA, and please visit SWBM office for correction.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کا شناختی کارڈ نادرا کے ریکارڈ میں موجود نہیں ہے۔ برائے مہربانی نادرا سے تصدیق کروائیں اور درستی کے لیے سوشل ویلفیئر (SWBM) دفتر سے رجوع کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> نادرا دفتر جا کر شناختی کارڈ کا نادرا سسٹم میں اندراج اور تجدید کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>BLB account already exist with same A/C class</strong></td>
+                        <td>
+                            <div class="msg-badge info">During account opening process error from BOP side: Your account opening process is in progress. Please wait until the process is completed.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کا اکاؤنٹ کھولنے کا عمل جاری ہے۔ برائے مہربانی عمل مکمل ہونے تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اکاؤنٹ اوپننگ کا عمل بینک میں پراسیس ہو رہا ہے، کچھ دن انتظار فرمائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Provided CNIC is invalid</strong></td>
+                        <td>
+                            <div class="msg-badge error">The CNIC provided in your record is invalid. Please verify your
+                                CNIC information.</div>
+                            <div class="urdu">آپ کے ریکارڈ میں فراہم کردہ شناختی کارڈ درست نہیں ہے۔ برائے مہربانی اپنے
+                                شناختی کارڈ کی معلومات درست کروائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> ضلعی دفتر سوشل ویلفیئر سے اپنے ریکارڈ میں شناختی کارڈ نمبر
+                                کی تصدیق کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Account cannot be opened due to minor</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process error from BOP side: Your account cannot be opened because you are under 18 years of age. Please wait until you meet the minimum age requirement.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کی عمر 18 سال سے کم ہونے کی وجہ سے آپ کا اکاؤنٹ نہیں کھولا جا سکتا۔ برائے مہربانی مطلوبہ عمر پوری ہونے تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> سائل کی عمر 18 سال ہونے پر شناختی کارڈ بنوا کر رابطہ کریں یا مجاز سرپرست کے ذریعے ضلعی سوشل ویلفیئر دفتر سے رہنمائی لیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Invalid Address</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process error from BOP side: Your registered address is invalid. Kindly update your correct address. please visit SWBM office for correction.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کا درج شدہ پتہ درست نہیں ہے۔ برائے مہربانی اپنا درست پتہ اپ ڈیٹ کروائیں، اور درستی کے لیے سوشل ویلفیئر (SWBM) دفتر سے رجوع کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اصل شناختی کارڈ کے مطابق درست رہائشی پتہ ضلعی سوشل ویلفیئر (SWBM) دفتر میں درج کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Service down / Unexpected Error</strong></td>
+                        <td>
+                            <div class="msg-badge warning">During account opening process error from BOP side: Your account opening process is in progress. Please wait for further updates.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے اکاؤنٹ کھولنے کا عمل جاری ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> بینک سرور میں عارضی تکنیکی مسئلہ ہے۔ بینک سسٹم ازخود درخواست دوبارہ پروسیس کرے گا۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Invalid Gender</strong></td>
+                        <td>
+                            <div class="msg-badge info">During account opening process error from BOP side: Your account opening request is under process. Please wait for further updates.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے اکاؤنٹ کھولنے کی درخواست پر کارروائی جاری ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> ڈیٹا پراسیسنگ میں ہے، مزید معلومات تک انتظار فرمائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transaction ID already exists</strong></td>
+                        <td>
+                            <div class="msg-badge info">During account opening process error from BOP side: Your account opening request is already in process. Please wait for further updates.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے اکاؤنٹ کھولنے کی درخواست پہلے سے زیرِ کارروائی ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اکاؤنٹ اوپننگ کی درخواست پہلے سے پروسیسنگ میں ہے۔ جلد اکاؤنٹ فعال ہو جائے گا۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>General Processing Error</strong></td>
+                        <td>
+                            <div class="msg-badge info">During account opening process error from BOP side: Your account opening request is under process. Please wait for further updates.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے اکاؤنٹ کھولنے کی درخواست پر کارروائی جاری ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> بینک سسٹم پر کارروائی جاری ہے۔ اگلے مرحلے تک انتظار فرمائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>NO ACCOUNT FOUND</strong></td>
+                        <td>
+                            <div class="msg-badge info">During account opening process error from BOP side: Your account opening request is under process. Please wait for further updates.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے اکاؤنٹ کھولنے کی درخواست پر کارروائی جاری ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> بینک کو اکاؤنٹ کھولنے کے لیے ڈیٹا موصول ہو چکا ہے، کارروائی مکمل ہونے کا انتظار کریں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Enter ParamKey/value FatherOrHusband_Name</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process error from BOP side: Your father/husband's name is missing or incorrect in your records. Kindly update your information.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے ریکارڈ میں والد یا شوہر کا نام درج نہیں ہے یا غلط ہے۔ برائے مہربانی اپنے کوائف درست کروائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اصل شناختی کارڈ کے ہمراہ ضلعی سوشل ویلفیئر دفتر سے والد / شوہر کا درست نام اپ ڈیٹ کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>User data already exist</strong></td>
+                        <td>
+                            <div class="msg-badge info">During account opening process error from BOP side: Your account opening request is already in process. Please wait for further updates.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے اکاؤنٹ کھولنے کی درخواست پہلے سے زیرِ کارروائی ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> سائل کا ڈیٹا بینک سسٹم میں موجود ہے، اکاؤنٹ کھولنے کا عمل مکمل ہونے تک انتظار کریں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Invalid title name</strong></td>
+                        <td>
+                            <div class="msg-badge error">During account opening process error from BOP side: Your account holder's title/name is missing or incorrect. Kindly verify and update your information.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: اکاؤنٹ ہولڈر کا ٹائٹل یا نام غلط یا نامکمل ہے۔ برائے مہربانی اپنے کوائف کی تصدیق اور درستی کروائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اصل شناختی کارڈ کے مطابق نام و ٹائٹل کی درستی کے لیے ضلعی سوشل ویلفیئر دفتر سے رابطہ کریں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Account can not be opened at this time. Please retry.</strong></td>
+                        <td>
+                            <div class="msg-badge info">During account opening process error from BOP side: Your account opening request is under process. Please wait for further updates.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے اکاؤنٹ کھولنے کی درخواست پر کارروائی جاری ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> بینک کا عارضی اعتراض ہے۔ بینک سسٹم کی جانب سے ازخود ری ٹرائی کی جا رہی ہے۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Verification Service is down</strong></td>
+                        <td>
+                            <div class="msg-badge info">During account opening process error from BOP side: Your account opening request is under process. Please wait for further updates.</div>
+                            <div class="urdu">بینک آف پنجاب کی جانب سے اکاؤنٹ اوپننگ کے عمل میں اعتراض: آپ کے اکاؤنٹ کھولنے کی درخواست پر کارروائی جاری ہے۔ برائے مہربانی مزید معلومات تک انتظار فرمائیں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> نادرا / بینک تصدیقی سروس بحال ہوتے ہی اکاؤنٹ پراسیس ہو جائے گا۔
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- Section 5.5: Step 5: Director PCRDP Verification & Top-Up Clearance -->
+            <div class="section-title">
+                <i class="fas fa-user-tie"></i> 5.5 Step 5: Director PCRDP Verification & Top-Up Clearance (`pwd.hcbop_topups`)
+            </div>
+            <p>
+                Once the Bank of Punjab account verification is completed, the case moves to Director PCRDP for provincial top-up clearance before disbursements are processed:
+            </p>
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Top-Up Status (`hcbop_topups.director_verification`)</th>
+                        <th style="width: 45%;">Displayed Remark (English)</th>
+                        <th style="width: 30%;">Displayed Remark (Urdu)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>Included in Top-Up & Approved</strong><br>
+                            <small class="text-muted"><code>director_verification = '1'</code></small>
+                            <br><span class="badge badge-success px-2 py-1">Circle: Completed (Green)</span>
+                        </td>
+                        <td>
+                            <div class="msg-badge success">Director CRDP verification completed. Card issuance is in progress.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">ڈائریکٹر پی سی آر ڈی پی سے تصدیق مکمل ہو چکی ہے۔ کارڈ کے اجرا کا عمل جاری ہے۔</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Not in Top-Up / Pending Approval</strong><br>
+                            <small class="text-muted"><code>Not in hcbop_topups OR director_verification != '1'</code></small>
+                            <br><span class="badge badge-warning px-2 py-1">Circle: Pending</span>
+                        </td>
+                        <td>
+                            <div class="msg-badge warning">BOP account verification completed. Pending Director CRDP verification.</div>
+                        </td>
+                        <td>
+                            <div class="urdu font-weight-bold">بینک آف پنجاب سے اکاؤنٹ کی تصدیق مکمل ہو چکی ہے۔ ڈائریکٹر پی سی آر ڈی پی کی توثیق کا انتظار ہے۔</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- Section 6: Disbursement & Transaction Status (hcboptrans_responses) -->
+            <div class="section-title">
+                <i class="fas fa-money-check-alt"></i> 6. Step 6: Quarterly Disbursement & Transaction Status
+                (`hcboptrans_responses`)
+            </div>
+            <p>
+                The transaction lifecycle manages the disbursement of Rs. 10,500/- per quarter.
+                <br>
+                <strong>System Logic Highlights:</strong>
+            </p>
+            <ul>
+                <li><strong>بیچ نمبر کا مکمل خاتمہ (Omission of Batch Numbers):</strong> پورٹل کے تمام سیکشنز (بشمول ہوم اسکرین، اسٹیٹس بیجز، کارڈز اور Quarterly Payment Credited / Debited ٹیبلز) سے بیچ نمبر (مثلاً Batch-1, Batch-2, Batch-3, Batch-4) کا تذکرہ مکمل طور پر ختم کر دیا گیا ہے۔</li>
+                <li><strong>کامیاب ٹرانزیکشن (`responseCode = 200`):</strong> سائل کو کریڈٹ ٹرانزیکشن کی تعداد (e.g. 1 Credited)، تاریخ، اور نیچے باقاعدہ سہ ماہی ادائیگی (Quarterly Payment Credited) ٹیبل دکھایا جاتا ہے۔ میسج: <code>{X} Transaction(s) completed successfully. Please wait for the next top-up for new transaction.</code> (پورے پورٹل پر کہیں بھی بیچ نمبر ظاہر نہیں ہوتا)۔</li>
+                <li><strong>ناکام ٹرانزیکشن (`responseCode != 200`):</strong> غیر ضروری لیبلز جیسے <code># Transaction #2 (T1,T2,T3)</code> اور بیچ نمبر ختم کر دیے گئے ہیں۔ صرف اصل بینک اعتراض، ایرر کی اصل تاریخ (`Date: YYYY-MM-DD`) اور طریقہ کار دکھایا جاتا ہے۔</li>
+                <li><strong>سنگل الرٹ و جدید ترین تاریخ کا اصول (Single Alert & Latest Date Rule):</strong> جب کسی ٹرانزیکشن میں ایرر (جیسے Invalid Customer Data) آئے تو کوئی ڈپلیکیٹ باکس نہیں دکھایا جاتا، بلکہ صرف ایک ہی ٹرانزیکشن اسٹیٹس کارڈ میں اصل ایرر کی تاریخ (<code>Date: YYYY-MM-DD</code>) اور میسج (<code>Your CNIC is expired in the NADRA record/POL is required in BOP record</code>) بمعہ طریقہ کار ظاہر ہوتا ہے۔ اگر اس ایرر کی تاریخ کے بعد نئی تاریخ میں ٹرانزیکشن کامیاب (<code>responseCode = 200</code>) ہو جائے تو یہ ایرر ٹائل خودکار طور پر ہائیڈ (غائب) ہو جاتی ہے اور نئی تاریخ کا کامیاب ریکارڈ دکھایا جاتا ہے۔</li>
+            </ul>
+
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">ٹرانزیکشن ایرر (`responseMessage`)</th>
+                        <th style="width: 40%;">ڈسپلے ہونے والا آسان فہم میسج (Bilingual Remark)</th>
+                        <th style="width: 35%;">تجویز کردہ حل / طریقہ کار (Recommended Solution)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Invalid Customer Data</strong><br><small class="text-danger font-weight-bold">سب سے
+                                عام ایرر</small></td>
+                        <td>
+                            <div class="msg-badge error">Your CNIC is expired in the NADRA record/POL is required in BOP record</div>
+                            <div class="urdu">نادرا ریکارڈ میں آپ کا شناختی کارڈ ایکسپائر ہے / بینک ریکارڈ میں ثبوتِ حیات (POL) درکار ہے۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> نادرا سے فوری شناختی کارڈ کی تجدید کروائیں اور قریبی بینک آف
+                                پنجاب برانچ یا ایجنٹ سے بائیومیٹرک تصدیق (ثبوتِ حیات / POL) مکمل کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>ST-CIF163-Status of the customer is deceased</strong></td>
+                        <td>
+                            <div class="msg-badge error">Bank records show that the customer is marked as deceased.
+                            </div>
+                            <div class="urdu">بینک ریکارڈ کے مطابق صارف کا اسٹیٹس متوفی (وفات پا چکے) درج ہے۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اگر صارف زندہ ہے تو درستگی کے لیے اصل شناختی کارڈ اور نادرا
+                                دستاویزات کے ہمراہ قریبی بینک آف پنجاب برانچ یا سوشل ویلفیئر دفتر سے رجوع کریں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>DIGI-001-Account Balance Limit Exceed</strong></td>
+                        <td>
+                            <div class="msg-badge error">The transaction would exceed the allowed account balance/transaction limit. Please debit/withdraw the previous tranche currently in your account first.</div>
+                            <div class="urdu">رقم کی منتقلی سے اکاؤنٹ بیلنس یا ٹرانزیکشن کی مقررہ حد سے تجاوز ہو رہا ہے۔ آپ پہلے جو اکاؤنٹ میں قسط (Tranche) پڑی ہے وہ ڈیبٹ کروائیں (نکلوائیں)۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اکاؤنٹ کی حد پوری ہو چکی ہے۔ آپ پہلے جو اکاؤنٹ میں قسط پڑی ہے وہ قریبی بینک آف پنجاب اے ٹی ایم یا برانچ جا کر ڈیبٹ کروائیں (نکلوائیں) یا بائیومیٹرک تصدیق سے اکاؤنٹ کی حد میں اضافہ کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>DIGI-008-Account is marked as hold / Dormant</strong></td>
+                        <td>
+                            <div class="msg-badge error">The bank account is currently on hold, so transactions are
+                                restricted.</div>
+                            <div class="urdu">بینک اکاؤنٹ فی الوقت ہولڈ پر ہے، اس لیے ادائیگیوں پر عارضی پابندی ہے۔
+                            </div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اصل شناختی کارڈ کے ہمراہ قریبی بینک آف پنجاب برانچ جا کر
+                                بائیومیٹرک تصدیق (BVS) کے ذریعے اکاؤنٹ بحال کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>ST-OTHR-001-Unhandled Exception</strong></td>
+                        <td>
+                            <div class="msg-badge warning">A system/unexpected error occurred while processing the request. Please wait for the next top-up for new transaction.</div>
+                            <div class="urdu">درخواست پر کارروائی کے دوران سسٹم یا غیر متوقع تکنیکی خرابی پیش آئی ہے۔ برائے مہربانی نئی ٹرانزیکشن کے لیے اگلے ٹاپ اپ کا انتظار کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> بینک سرور کا عارضی مسئلہ؛ یہ ٹرانزیکشن آئندہ ادائیگی کے
+                                شیڈول میں خودکار دوبارہ بھیجی جائے گی۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agent data not found</strong></td>
+                        <td>
+                            <div class="msg-badge error">The system could not find the required agent information/record associated with the request. Please wait for the next top-up for new transaction.</div>
+                            <div class="urdu">سسٹم کو درخواست سے متعلق مطلوبہ ایجنٹ کا ریکارڈ یا معلومات نہیں مل سکیں۔ برائے مہربانی نئی ٹرانزیکشن کے لیے اگلے ٹاپ اپ کا انتظار کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> بینک روٹنگ میں ایجنٹ کا ڈیٹا نہیں ملا۔ اس تکنیکی مسئلے کے حل کے لیے اپنے اصل شناختی کارڈ کے ساتھ ضلعی سوشل ویلفیئر دفتر سے رابطہ کریں۔
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>AC-VAC05-Dormant account</strong></td>
+                        <td>
+                            <div class="msg-badge error">Your bank account is dormant / inactive due to prolonged inactivity. Please visit the nearest branch of BOP.</div>
+                            <div class="urdu">طویل عرصے تک استعمال نہ ہونے کی وجہ سے آپ کا بینک اکاؤنٹ ڈورمنٹ (غیر فعال) ہو چکا ہے۔ برائے مہربانی قریبی بینک آف پنجاب برانچ سے رجوع کریں۔</div>
+                        </td>
+                        <td>
+                            <div class="solution-text">
+                                <strong>طریقہ کار:</strong> اصل شناختی کارڈ کے ساتھ قریبی بینک آف پنجاب برانچ جا کر اپنا ڈورمنٹ اکاؤنٹ فوری بحال کروائیں۔
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Section 7: Critical BVS Exceptions -->
+            <div class="section-title">
+                <i class="fas fa-user-slash"></i> 7. Critical BVS & Deceased Beneficiary Handling (`hc_accounts`)
+            </div>
+            <table class="manual-table">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">BVS Status Code</th>
+                        <th style="width: 45%;">سسٹم الرٹ میسج (Bilingual Alert)</th>
+                        <th style="width: 35%;">پالیسی گائیڈ لائن</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-dark px-2 py-1">Code 9 (Beneficiary Deceased)</span></td>
+                        <td>
+                            <div class="msg-badge error">Status submitted by the Camp Officer: The PWD died, now your Himmat Card payment is stopped.</div>
+                            <div class="urdu">کیمپ آفیسر کی جانب سے جمع کروایا گیا اسٹیٹس: معذور فرد کے انتقال کی وجہ سے ہمت کارڈ کی ادائیگی روک دی گئی ہے۔</div>
+                        </td>
+                        <td>فوری کارڈ بلاک اور فنڈز روک دیے جاتے ہیں۔</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning px-2 py-1">Code 10 (Guardian Deceased)</span></td>
+                        <td>
+                            <div class="msg-badge warning">Status submitted by the Camp Officer: Your guardian is died, update the new guardian information from camp office or social welfare office.</div>
+                            <div class="urdu">کیمپ آفیسر کی جانب سے جمع کروایا گیا اسٹیٹس: سرپرست کے انتقال کی وجہ سے، برائے مہربانی کیمپ آفس یا ضلعی دفتر سوشل ویلفیئر سے نئے سرپرست کے کوائف اپ ڈیٹ کروائیں۔</div>
+                        </td>
+                        <td>نیا سرپرست نادرا اور سوشل ویلفیئر سے رجسٹر کروانے پر ادائیگیاں بحال ہوں گی۔</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-danger px-2 py-1">Code 12 (CNIC Expired)</span></td>
+                        <td>
+                            <div class="msg-badge error">Status submitted by the Camp Officer: Your CNIC is expired in NADRA records. Please renew your CNIC immediately.</div>
+                            <div class="urdu">کیمپ آفیسر کی جانب سے جمع کروایا گیا اسٹیٹس: نادرا ریکارڈ میں آپ کا شناختی کارڈ ایکسپائر ہو چکا ہے۔ برائے مہربانی فوری شناختی کارڈ کی تجدید کروائیں۔</div>
+                        </td>
+                        <td>نادرا سے فوری شناختی کارڈ کی تجدید کروائیں اور بینک آف پنجاب سے بائیومیٹرک (POL) مکمل کروائیں۔</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-danger px-2 py-1">Blocked Debit-Permanent</span><br><small
+                                class="text-muted"><code>hcbop_registrations.temp_block</code></small></td>
+                        <td>
+                            <div class="msg-badge error">Your account is permanently blocked.</div>
+                            <div class="urdu font-weight-bold">بینک آف پنجاب کے ریکارڈ کے مطابق آپ کا اکاؤنٹ مستقل طور
+                                پر بلاک ہے۔</div>
+                        </td>
+                        <td>بینک آف پنجاب کی جانب سے مستقل ڈیبٹ بلاک۔ سائل کو ہوم اسکرین پر روکنے کے بجائے ٹریکنگ اسکرین پر بھیجا جاتا ہے جہاں ریڈ الرٹ کے ساتھ پچھلی تمام ٹرانزیکشنز (Credited/Debited) اور بیلنس کی تفصیلات واضح طور پر دکھائی جاتی ہیں۔</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- Section 8: Formal Sign-off Sheet -->
+            <div class="section-title">
+                <i class="fas fa-file-signature"></i> 8. Formal Departmental Approval & Sign-Off Sheet (منظوری کی شیٹ)
+            </div>
+            <p>
+                This Standard Operating Procedure (SOP) and user remarks specification have been prepared for formal
+                scrutiny and administrative sign-off by the supervisory and competent authority of the Social Welfare &
+                Bait-ul-Maal Department:
+            </p>
+
+            <div class="approval-box">
+                <div class="row">
+                    <div class="col-4">
+                        <div class="sign-line">
+                            <strong>Prepared By:</strong><br>
+                            Software Developer / MIS Officer<br>
+                            Himmat Card Program Team<br>
+                            Date: _____ / _____ / 2026
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="sign-line">
+                            <strong>Reviewed & Verified By:</strong><br>
+                            Program Manager / Senior Officer (Miss)<br>
+                            Social Welfare & Bait-ul-Maal<br>
+                            Date: _____ / _____ / 2026
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="sign-line">
+                            <strong>Approved By:</strong><br>
+                            Director / Deputy Director (Sir)<br>
+                            Social Welfare & Bait-ul-Maal Punjab<br>
+                            Date: _____ / _____ / 2026
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="mt-4 pt-3 border-top text-center text-muted small">
+                <strong>Government of Punjab &bull; Social Welfare & Bait-ul-Maal Department</strong><br>
+                For official assistance, contact the provincial helpline or your District Social Welfare Office.
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
